@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic Tac Toe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1 class="title">Tic Tac Toe</h1>
+      <p class="subtitle" id="subtitle">Two player battle</p>
+    </div>
+
+    <!-- Scoreboard -->
+    <div class="scoreboard">
+      <div class="score-card player-x">
+        <div class="score-symbol">X</div>
+        <div class="score-name">Player 1</div>
+        <div class="score-value" id="score-x">0</div>
+      </div>
+      <div class="score-card score-draws">
+        <div class="score-symbol">—</div>
+        <div class="score-name">Draws</div>
+        <div class="score-value" id="score-draws">0</div>
+      </div>
+      <div class="score-card player-o">
+        <div class="score-symbol">O</div>
+        <div class="score-name" id="player2-name">Player 2</div>
+        <div class="score-value" id="score-o">0</div>
+      </div>
+    </div>
+
+    <!-- Game Status -->
+    <div class="status" id="status">Player 1's turn (X)</div>
+
+    <!-- Game Board -->
+    <div class="board" id="board">
+      <div class="cell" data-index="0"></div>
+      <div class="cell" data-index="1"></div>
+      <div class="cell" data-index="2"></div>
+      <div class="cell" data-index="3"></div>
+      <div class="cell" data-index="4"></div>
+      <div class="cell" data-index="5"></div>
+      <div class="cell" data-index="6"></div>
+      <div class="cell" data-index="7"></div>
+      <div class="cell" data-index="8"></div>
+    </div>
+
+    <!-- Mode Toggle -->
+    <div class="mode-selector">
+      <button class="mode-btn active" data-mode="2p" id="mode-2p">👥 2 Player</button>
+      <button class="mode-btn" data-mode="ai" id="mode-ai">🤖 vs AI</button>
+    </div>
+
+    <!-- Difficulty Selector (hidden by default) -->
+    <div class="difficulty-selector hidden" id="difficulty-selector">
+      <span class="diff-label">Difficulty:</span>
+      <div class="diff-options">
+        <button class="diff-btn" data-diff="easy" id="diff-easy">Easy</button>
+        <button class="diff-btn active" data-diff="medium" id="diff-medium">Medium</button>
+        <button class="diff-btn" data-diff="hard" id="diff-hard">Hard</button>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button class="btn" id="new-game-btn">New Game</button>
+      <button class="btn btn-secondary" id="reset-scores-btn">Reset Scores</button>
+    </div>
+
+    <!-- Result Overlay -->
+    <div class="overlay hidden" id="overlay">
+      <div class="overlay-content">
+        <div class="overlay-icon" id="overlay-icon">🏆</div>
+        <h2 class="overlay-title" id="overlay-title">Player 1 Wins!</h2>
+        <p class="overlay-subtitle" id="overlay-subtitle">Player 1 takes the round</p>
+        <button class="btn btn-large" id="play-again-btn">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
